@@ -1,3 +1,5 @@
+
+
 # Asset Management System
 
 ![Asset Management System](public/build/assets/images/brand-logos/toggle-logo.png)
@@ -325,9 +327,9 @@ Tersedia command untuk reminder sederhana (mencatat ke log `asset_activity`):
 php artisan asset:notify-due
 ```
 
-Anda bisa menjadwalkannya via cron (contoh setiap hari jam 08:00):
+Command ini sudah terdaftar di Laravel Scheduler (`$schedule->command('asset:notify-due')->daily()` pada `bootstrap/app.php`). Gunakan cron standar Laravel untuk menjalankannya:
 ```cron
-0 8 * * * cd /path/to/project && php artisan asset:notify-due >> /dev/null 2>&1
+* * * * * cd /path/to/project && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 ## Maintenance Mode (Read-only)
